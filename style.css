@@ -169,3 +169,26 @@ footer p { margin: 6px 0; }
   form .btn { justify-self: stretch; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { .poly { animation: none; } html { scroll-behavior: auto; } }
+
+/* Language switch and the language links in the footer. */
+.top-right { display: flex; align-items: center; gap: 12px; }
+.lang select {
+  font: 800 14px "Rubik", sans-serif;
+  color: #fff;
+  background: rgba(28, 21, 82, .55);
+  border: 2px solid rgba(255, 255, 255, .18);
+  border-radius: 12px;
+  padding: 9px 30px 9px 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #fff 50%), linear-gradient(135deg, #fff 50%, transparent 50%);
+  background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+.lang select option { color: #1c1552; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.langs a { margin: 0 6px; color: var(--soft); text-decoration: none; }
+.langs a[aria-current] { color: var(--yellow); }
+@media (max-width: 520px) { .top-right .btn-small { display: none; } }
