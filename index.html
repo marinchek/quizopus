@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quizopus: the quiz duel for iPhone</title>
-<meta name="description" content="Quizopus is a quiz duel for iPhone: six games, nine rounds, one winner. Sign up for the free beta.">
+<meta name="description" content="Quizopus is a quiz duel for iPhone: six games, nine rounds, one winner. Free on the App Store.">
 <link rel="canonical" href="https://marinchek.github.io/quizopus/">
 <link rel="alternate" hreflang="en" href="https://marinchek.github.io/quizopus/">
 <link rel="alternate" hreflang="hr" href="https://marinchek.github.io/quizopus/hr/">
@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://marinchek.github.io/quizopus/">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Quizopus: the quiz duel">
-<meta property="og:description" content="Six games, nine rounds, one winner. Sign up for the free iPhone beta.">
+<meta property="og:description" content="Six games, nine rounds, one winner. Free on the App Store.">
 <meta property="og:image" content="https://marinchek.github.io/quizopus/img/en/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -34,7 +34,7 @@
   <a class="brand" href="./"><img src="img/icon-256.png" alt="" width="40" height="40"><span>QUIZ<b>OPUS</b></span></a>
   <div class="top-right">
     <label class="lang"><span class="sr">Language</span><select id="lang" aria-label="Language"><option value="" selected>English</option><option value="hr/">Hrvatski</option><option value="de/">Deutsch</option><option value="fr/">Français</option><option value="es/">Español</option><option value="it/">Italiano</option><option value="pt/">Português</option></select></label>
-    <a class="btn btn-small" href="#beta">Join the beta</a>
+    <a class="btn btn-small" href="https://apps.apple.com/app/id6845070882">Get the game</a>
   </div>
 </header>
 
@@ -43,8 +43,8 @@
     <p class="kicker">The quiz duel for iPhone</p>
     <h1>Six games.<br>Nine rounds.<br><span>One winner.</span></h1>
     <p class="lead">Calculate, crack codes, put things in order, find pairs, answer fast and find the word that links it all. You and your rival play the same rounds: the higher total wins and your rank moves.</p>
-    <a class="btn" href="#beta">Join the free beta</a>
-    <p class="small">iPhone beta through Apple&#x27;s TestFlight. Seven languages.</p>
+    <a class="btn" href="https://apps.apple.com/app/id6845070882">Download on the App Store</a>
+    <p class="small">Free for iPhone. Seven languages.</p>
   </div>
   <div class="hero-art">
     <img class="phone phone-back" src="img/en/phone-quickfire.webp" alt="Quickfire" width="290">
@@ -114,24 +114,11 @@
   </div>
 </section>
 
-<section class="beta" id="beta">
-  <div class="beta-card">
-    <h2>Join the beta</h2>
-    <p>Quizopus is in testing. Leave your email and we send you an invitation to the iPhone beta through Apple&#x27;s TestFlight. It is free.</p>
-    <form id="signup" novalidate>
-      <label>Email<input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
-      <label><span>Name <span class="opt">(optional)</span></span><input type="text" name="name" autocomplete="given-name" maxlength="60"></label>
-      <fieldset>
-        <legend>Your phone</legend>
-        <label class="choice"><input type="radio" name="device" value="iphone" checked> iPhone</label>
-        <label class="choice"><input type="radio" name="device" value="android"> Android <span class="opt">(later)</span></label>
-        <label class="choice"><input type="radio" name="device" value="other"> Other</label>
-      </fieldset>
-      <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-      <label class="consent"><input type="checkbox" name="consent" required><span>I agree that Quizopus keeps my email to invite me to the beta and to tell me when the game launches. I can ask to be removed at any time. <a href="privacy.html">Privacy</a></span></label>
-      <button class="btn" type="submit">Sign me up</button>
-      <p class="status" id="status" role="status" aria-live="polite"></p>
-    </form>
+<section class="beta" id="get">
+  <div class="beta-card get-card">
+    <h2>Play now</h2>
+    <p>Quizopus is free on the App Store. Download it, let Poly show you the six games and play your first match a few minutes later.</p>
+    <a class="btn" href="https://apps.apple.com/app/id6845070882">Download on the App Store</a>
   </div>
 </section>
 
@@ -144,49 +131,9 @@
 
 <script>
 (function () {
-  var URL = "https://jskufwuqxguquomsilhi.supabase.co/rest/v1/rpc/beta_signup";
-  var KEY = "sb_publishable_TPJWUmgepQNFSZVNIT9BCg_sgm02L5G";
-  var SAY = {"s_sending": "Sending…", "s_ok": "Thanks! You are on the list. Watch your inbox for the TestFlight invitation.", "s_email": "Please check your email address.", "s_consent": "Please tick the box so we may keep your email.", "s_busy": "Many sign-ups right now. Please try again in an hour.", "s_error": "Something went wrong. Please try again.", "s_offline": "No connection. Please try again."};
   var UP = "";
   document.getElementById("lang").addEventListener("change", function () {
     location.href = UP + this.value + location.search;
-  });
-  var form = document.getElementById("signup");
-  var status = document.getElementById("status");
-  var source = (new URLSearchParams(location.search).get("from") || "").slice(0, 60);
-
-  function say(key, kind) { status.textContent = SAY[key]; status.className = "status " + (kind || ""); }
-
-  form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var email = form.email.value.trim();
-    if (form.website.value) { say("s_ok", "ok"); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say("s_email", "bad"); form.email.focus(); return; }
-    if (!form.consent.checked) { say("s_consent", "bad"); return; }
-    var button = form.querySelector("button");
-    button.disabled = true;
-    say("s_sending");
-    fetch(URL, {
-      method: "POST",
-      headers: { "apikey": KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        p_email: email,
-        p_name: form.name.value.trim() || null,
-        p_device: form.device.value,
-        p_lang: "en",
-        p_source: source || null,
-        p_consent: true
-      })
-    }).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (body) { return { ok: r.ok, body: body }; });
-    }).then(function (res) {
-      if (res.ok) { form.reset(); say("s_ok", "ok"); }
-      else if (res.body && res.body.message === "email") say("s_email", "bad");
-      else if (res.body && res.body.message === "busy") say("s_busy", "bad");
-      else say("s_error", "bad");
-    }).catch(function () {
-      say("s_offline", "bad");
-    }).then(function () { button.disabled = false; });
   });
 })();
 </script>

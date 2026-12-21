@@ -111,6 +111,8 @@ section { padding: 70px 22px; }
   box-shadow: 0 8px 0 var(--lip), 0 30px 60px rgba(8, 0, 40, .45);
 }
 .beta-card > p { color: var(--soft); margin: 0 0 26px; }
+.get-card { text-align: center; }
+.get-card > p { font-size: 18px; }
 form { display: grid; gap: 18px; }
 label { display: grid; gap: 8px; font-weight: 800; font-size: 15px; letter-spacing: .02em; }
 .opt { font-weight: 500; color: var(--soft); opacity: .8; }

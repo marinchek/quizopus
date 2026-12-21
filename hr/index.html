@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quizopus: kviz-dvoboj za iPhone</title>
-<meta name="description" content="Quizopus je kviz-dvoboj za iPhone: šest igara, devet rundi, jedan pobjednik. Prijavi se za besplatnu betu.">
+<meta name="description" content="Quizopus je kviz-dvoboj za iPhone: šest igara, devet rundi, jedan pobjednik. Besplatno na App Storeu.">
 <link rel="canonical" href="https://marinchek.github.io/quizopus/hr/">
 <link rel="alternate" hreflang="en" href="https://marinchek.github.io/quizopus/">
 <link rel="alternate" hreflang="hr" href="https://marinchek.github.io/quizopus/hr/">
@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://marinchek.github.io/quizopus/hr/">
 <meta property="og:locale" content="hr_HR">
 <meta property="og:title" content="Quizopus: kviz-dvoboj">
-<meta property="og:description" content="Šest igara, devet rundi, jedan pobjednik. Prijavi se za besplatnu betu za iPhone.">
+<meta property="og:description" content="Šest igara, devet rundi, jedan pobjednik. Besplatno na App Storeu.">
 <meta property="og:image" content="https://marinchek.github.io/quizopus/img/hr/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -34,7 +34,7 @@
   <a class="brand" href="../hr/"><img src="../img/icon-256.png" alt="" width="40" height="40"><span>QUIZ<b>OPUS</b></span></a>
   <div class="top-right">
     <label class="lang"><span class="sr">Language</span><select id="lang" aria-label="Language"><option value="">English</option><option value="hr/" selected>Hrvatski</option><option value="de/">Deutsch</option><option value="fr/">Français</option><option value="es/">Español</option><option value="it/">Italiano</option><option value="pt/">Português</option></select></label>
-    <a class="btn btn-small" href="#beta">Prijavi se za betu</a>
+    <a class="btn btn-small" href="https://apps.apple.com/app/id6845070882">Preuzmi igru</a>
   </div>
 </header>
 
@@ -43,8 +43,8 @@
     <p class="kicker">Kviz-dvoboj za iPhone</p>
     <h1>Šest igara.<br>Devet rundi.<br><span>Jedan pobjednik.</span></h1>
     <p class="lead">Računaj, razbijaj šifre, slaži stvari pravim redom, traži parove, odgovaraj brzo i pronađi riječ koja sve povezuje. Ti i tvoj protivnik igrate iste runde: veći zbroj pobjeđuje, a tvoj se rang pomiče.</p>
-    <a class="btn" href="#beta">Prijavi se za besplatnu betu</a>
-    <p class="small">Beta za iPhone preko Appleova TestFlighta. Sedam jezika.</p>
+    <a class="btn" href="https://apps.apple.com/app/id6845070882">Preuzmi na App Storeu</a>
+    <p class="small">Besplatno za iPhone. Sedam jezika.</p>
   </div>
   <div class="hero-art">
     <img class="phone phone-back" src="../img/hr/phone-quickfire.webp" alt="Brzopotezno" width="290">
@@ -114,24 +114,11 @@
   </div>
 </section>
 
-<section class="beta" id="beta">
-  <div class="beta-card">
-    <h2>Prijavi se za betu</h2>
-    <p>Quizopus je u testiranju. Ostavi svoj e-mail i poslat ćemo ti pozivnicu za betu za iPhone preko Appleova TestFlighta. Besplatno je.</p>
-    <form id="signup" novalidate>
-      <label>E-mail<input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
-      <label><span>Ime <span class="opt">(nije obavezno)</span></span><input type="text" name="name" autocomplete="given-name" maxlength="60"></label>
-      <fieldset>
-        <legend>Tvoj mobitel</legend>
-        <label class="choice"><input type="radio" name="device" value="iphone" checked> iPhone</label>
-        <label class="choice"><input type="radio" name="device" value="android"> Android <span class="opt">(kasnije)</span></label>
-        <label class="choice"><input type="radio" name="device" value="other"> Drugo</label>
-      </fieldset>
-      <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-      <label class="consent"><input type="checkbox" name="consent" required><span>Slažem se da Quizopus čuva moj e-mail kako bi me pozvao u betu i javio mi kad igra izađe. Brisanje mogu zatražiti u bilo kojem trenutku. <a href="../privacy.html">Privatnost</a> <span class="opt">(na engleskom)</span></span></label>
-      <button class="btn" type="submit">Prijavi me</button>
-      <p class="status" id="status" role="status" aria-live="polite"></p>
-    </form>
+<section class="beta" id="get">
+  <div class="beta-card get-card">
+    <h2>Zaigraj odmah</h2>
+    <p>Quizopus je besplatan na App Storeu. Preuzmi ga, neka ti Poly pokaže šest igara i za par minuta igraš svoj prvi meč.</p>
+    <a class="btn" href="https://apps.apple.com/app/id6845070882">Preuzmi na App Storeu</a>
   </div>
 </section>
 
@@ -144,49 +131,9 @@
 
 <script>
 (function () {
-  var URL = "https://jskufwuqxguquomsilhi.supabase.co/rest/v1/rpc/beta_signup";
-  var KEY = "sb_publishable_TPJWUmgepQNFSZVNIT9BCg_sgm02L5G";
-  var SAY = {"s_sending": "Šaljem…", "s_ok": "Hvala! Na popisu si. Pazi na pozivnicu za TestFlight u svom sandučiću.", "s_email": "Provjeri svoju e-mail adresu.", "s_consent": "Označi kućicu da smijemo spremiti tvoj e-mail.", "s_busy": "Trenutno ima puno prijava. Pokušaj ponovno za sat vremena.", "s_error": "Nešto nije uspjelo. Pokušaj ponovno.", "s_offline": "Nema veze s internetom. Pokušaj ponovno."};
   var UP = "../";
   document.getElementById("lang").addEventListener("change", function () {
     location.href = UP + this.value + location.search;
-  });
-  var form = document.getElementById("signup");
-  var status = document.getElementById("status");
-  var source = (new URLSearchParams(location.search).get("from") || "").slice(0, 60);
-
-  function say(key, kind) { status.textContent = SAY[key]; status.className = "status " + (kind || ""); }
-
-  form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var email = form.email.value.trim();
-    if (form.website.value) { say("s_ok", "ok"); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say("s_email", "bad"); form.email.focus(); return; }
-    if (!form.consent.checked) { say("s_consent", "bad"); return; }
-    var button = form.querySelector("button");
-    button.disabled = true;
-    say("s_sending");
-    fetch(URL, {
-      method: "POST",
-      headers: { "apikey": KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        p_email: email,
-        p_name: form.name.value.trim() || null,
-        p_device: form.device.value,
-        p_lang: "hr",
-        p_source: source || null,
-        p_consent: true
-      })
-    }).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (body) { return { ok: r.ok, body: body }; });
-    }).then(function (res) {
-      if (res.ok) { form.reset(); say("s_ok", "ok"); }
-      else if (res.body && res.body.message === "email") say("s_email", "bad");
-      else if (res.body && res.body.message === "busy") say("s_busy", "bad");
-      else say("s_error", "bad");
-    }).catch(function () {
-      say("s_offline", "bad");
-    }).then(function () { button.disabled = false; });
   });
 })();
 </script>
