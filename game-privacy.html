@@ -14,7 +14,7 @@
 <main class="page">
   <h1>Privacy in the game</h1>
   <p>This page says what the game Quizopus for iPhone keeps about you, why, and who else gets any of it. For this website and its beta sign-up, see <a href="privacy.html">the website's privacy page</a>.</p>
-  <p>Last changed: 18 December 2026.</p>
+  <p>Last changed: 24 December 2026.</p>
 
   <h2>Who is responsible</h2>
   <p>M-IT Solutions, Marino Ivakovic<br><a href="mailto:info@m-it-solutions.de">info@m-it-solutions.de</a><br><a href="https://m-it-solutions.de/impressum">Legal notice (Impressum)</a></p>
@@ -24,6 +24,7 @@
     <li>You can play without giving your name, email address or phone number.</li>
     <li>We keep your player profile, your matches and a record of how the game is used, on our own database in the EU.</li>
     <li>The game shows no advertising by itself. An ad network only comes into play when you choose to watch a video for coins.</li>
+    <li>From version 1.0.2 on, the game can tell Meta (Facebook, Instagram) that it was installed and opened, so that we can see which of our ads brought players. In Europe only if you allow it when the game asks; everywhere you can switch it off in the game's settings. See "Counting installs from our ads" below.</li>
     <li>We do not sell your data.</li>
     <li>You can delete your account in the game's settings, or by writing to us.</li>
   </ul>
@@ -64,12 +65,19 @@
   <h2>Answers translated by an AI model</h2>
   <p>When you play a friend or another player who uses another language, a wrong answer one of you types is shown to the other in their language. Most are found in the game's own content. For the rest, the typed answer and the clue words on the board are sent to an AI language model (Claude, by Anthropic, USA) to be translated. Nothing about you is sent with it: no name, no id. We keep a list of such answers and their translations, without the player, to improve the game's content.</p>
 
+  <h2>Counting installs from our ads</h2>
+  <p>We advertise the game on Facebook and Instagram. To see whether an ad brought players, the game holds Meta's software (the Facebook SDK, by Meta Platforms) from version 1.0.2 on. We use it for this one purpose: no Facebook login, no sharing, and no ads are shown through it.</p>
+  <p>If your phone is set to a region in the European Union, Iceland, Liechtenstein, Norway, the United Kingdom or Switzerland, the game asks you first, the first time you open it, and Meta's software starts only if you tap "Allow". The game plays the same whichever you choose. Players who had the game before version 1.0.2 are not asked, and for them it stays off. Without your yes, Meta's software sends nothing; the game then only tells Apple that it was opened for the first time (Apple's SKAdNetwork). Apple then tells the ad network that one of its ads led to an install, a day or more later and without saying who you are or which phone it was.</p>
+  <p>Elsewhere, and in those regions once you have allowed it, the game tells Meta that it was installed and opened, that the tutorial was finished, and that your 1st, 5th and 20th match was played. Meta's software also notes by itself when something is bought in the game (which product and its price). With this go the technical details Meta's software sends along: the model of your phone, its iOS version, your language and time zone, the game's version, your internet address, and an identifier Meta's software makes for this installation. Your phone's advertising identifier is included only if you allowed tracking when iOS asked. Nothing you type and not your player name is part of it.</p>
+  <p>Meta uses this to count installs for our ads and, depending on your settings at Meta, for its own advertising. Meta's privacy policy: <a href="https://www.facebook.com/privacy/policy/">facebook.com/privacy/policy</a>. You can change your choice at any time, in every region: the game's settings, "Ad statistics (Meta)". Switched off, Meta's software is stopped and is not started again. To switch off tracking for all apps: iPhone Settings, Privacy &amp; Security, Tracking.</p>
+
   <h2>Who else handles data for us</h2>
   <ul>
     <li><b>Supabase</b>: our database and servers, in the EU (Ireland).</li>
     <li><b>Apple</b>: the App Store, purchases and Sign in with Apple.</li>
     <li><b>Unity Technologies / ironSource</b>: the videos for coins, as described above.</li>
     <li><b>Anthropic</b>: the translation of typed answers, as described above.</li>
+    <li><b>Meta Platforms</b>: counting the installs our ads on Facebook and Instagram brought, as described above (on phones set to a European region only with your consent).</li>
   </ul>
   <p>Some of these companies also process data outside the EU, for example in the USA. We give them only what the task needs.</p>
 
