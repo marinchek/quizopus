@@ -39,6 +39,18 @@
   </div>
 </header>
 
+<section class="room" id="room" hidden>
+  <div class="room-card">
+    <h2>Du bist in einen Partyraum eingeladen</h2>
+    <p class="room-label">Raumcode</p>
+    <p class="room-code" id="room-code"></p>
+    <div class="room-buttons">
+      <a class="btn" id="room-open" href="https://apps.apple.com/app/id6845070882">Im Spiel öffnen</a>
+      <a class="btn btn-quiet" href="https://apps.apple.com/app/id6845070882">Spiel holen</a>
+    </div>
+    <p class="room-how">Noch kein Spiel? Installiere es, tippe auf PARTY und gib den Code ein.</p>
+  </div>
+</section>
 <section class="hero">
   <div class="hero-text">
     <p class="kicker">Das Wissensduell fürs iPhone</p>
@@ -136,6 +148,13 @@
   document.getElementById("lang").addEventListener("change", function () {
     location.href = UP + this.value + location.search;
   });
+  var party = /^[A-Za-z]{4}$/.exec(new URLSearchParams(location.search).get("room") || "");
+  if (party) {
+    var roomCode = party[0].toUpperCase();
+    document.getElementById("room-code").textContent = roomCode;
+    document.getElementById("room-open").href = "quizopus://room/" + roomCode;
+    document.getElementById("room").hidden = false;
+  }
 })();
 </script>
 </body>
